@@ -1,3 +1,5 @@
+> **Superseded by [`1333`](../1333/)** (adds Sonnet, a bolt-on auditor and a visual reviewer) and [`13333`](../13333/). This page stays for the essay.
+
 # /133 — the 1+3+3 adversarial review fan-out
 
 *Your own pass first, then six independent reviewers, before a release-grade change ships.*
