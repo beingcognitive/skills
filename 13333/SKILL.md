@@ -359,7 +359,7 @@ No speculation — only what you can demonstrate from the code.
 > On the rejection list: include it only from round 2 onward, and **titles
 > only**, no reasons — handing over the rejection reasons primes reviewers with
 > the conclusion. (`dialectic`, a convergence loop, forbids this list
-> entirely; `1333` is a one-shot fan-out, so it's a deliberate trade-off to cut
+> entirely; this procedure is a one-shot fan-out, so it's a deliberate trade-off to cut
 > duplicate resubmissions.) State explicitly that resubmissions with new
 > evidence are welcome.
 

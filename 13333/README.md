@@ -36,7 +36,7 @@ Claude Code with access to Fable/Opus/Sonnet subagents; OpenAI Codex CLI with th
 
 *Your own pass first, then six independent reviewers, before a release-grade change ships.*
 
-**English summary.** `133` is a pre-release review pattern for Claude Code: the main agent
+**English summary.** The original `133` was a pre-release review pattern for Claude Code: the main agent
 self-reviews first and fixes what it finds (the "1"), then fans the identical prompt out to
 **three Claude Opus subagents and three OpenAI Codex CLI runs** (the "3+3") — six reviewers
 across two model families, each blind to the others. Their reports are merged into a finding × reviewer cross-table; the main
@@ -70,35 +70,19 @@ mini-check is the default — the full arc is deliberately expensive.
 The skill body is in English (it was originally written and run in Korean; the Korean aliases
 "1+3+3" and "팬아웃 검수" still trigger it).
 
-## Prerequisites
-
-- **Claude Code** with the Agent tool (for the Opus ×3 subagents).
-- **[OpenAI Codex CLI](https://github.com/openai/codex)** installed and authenticated
-  (`~/.codex/auth.json` or an API key) — this is what buys cross-model independence.
-- A git repo: reviewers read a committed tree via `git diff <base>..HEAD`.
-
-**Privacy.** The Codex half of the fan-out sends your diff — and whatever surrounding files the
-reviewers read — to OpenAI. Don't run `/133` on a repo you can't share with a third-party model
-provider; use the Opus-only reduced variant instead (labeled "single-model — reduced
-independence").
-
-**Reduced variants** if you lack a piece: without Codex, run Opus ×3 only (label the result
-"single-model — reduced independence"); for small changes, run the mini-check variant (1–2 reviewers
-on the fix diff only). The self-review phase and the adjudication rules apply unchanged.
-
 ## Relation to [`dialectic`](../dialectic/)
 
 Same engine — independent, unprimed reviewers — different shape. `dialectic` is a *convergence
 loop* (two independent reviewers per round — four dispatches in round 1, which adds two blind
 co-designers — until two consecutive clean rounds) for hardening plans and designs before you
-build. `133` is a *wide one-shot fan-out* (6 reviewers, cross-table, adjudicate) for auditing a
+build. this skill is a *wide one-shot fan-out* (many reviewers, cross-table, adjudicate) for auditing a
 finished release-grade diff. Harden the plan with `/dialectic`; audit the implementation with
-`/133`.
+`/13333`.
 
-## Did it survive itself?
+## Did it survive itself? (the original `133`, 2026-09)
 
 Before this folder was published, the publication itself — this README, the sanitized
-`SKILL.md`, and the monorepo around them — went through a reduced `/133` arc: self-review,
+`SKILL.md`, and the monorepo around them — went through a reduced arc of the original 1+3+3 review: self-review,
 then a Codex + Opus pair on the same neutral prompt, then a fix-only mini-review. Three rounds
 produced **18 real findings and zero hallucinated ones**, with the unique catches split across
 reviewers exactly as described above (Codex ran the CLI to fact-check flags; Opus caught the
@@ -106,15 +90,3 @@ cross-document contradictions). And the fix round introduced **4 regressions tha
 re-review caught** — including a guard sentence that would have let reviewers legally skip
 files, and an update command that silently overwrote user customizations. That is why Phase 3
 exists.
-
-## Install
-
-The runnable version is a [Claude Code](https://claude.com/claude-code) skill
-([`SKILL.md`](./SKILL.md)). **Paste this to Claude Code:**
-
-> Install this skill into ~/.claude/skills:
-> https://github.com/beingcognitive/skills/tree/main/133
-
-Then invoke with **`/133`** (aliases: "1+3+3", "팬아웃 검수") on a release-grade branch.
-Ask again to update — it overwrites `SKILL.md` in place, so back yours up first if you've
-customized it.
